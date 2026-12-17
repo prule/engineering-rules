@@ -1,10 +1,10 @@
 ## Tools
 
-- **build**: Gradle Kotlin DSL with the wrapper committed and every version in `gradle/libs.versions.toml`. `./run <task>` calls `./gradlew <task>`; build logic stays in Gradle.
+- **build**: Gradle Kotlin DSL with the wrapper committed and every version in `gradle/libs.versions.toml`. `./run <task>` calls `./gradlew <task>`.
 - **format**: Spotless with ktfmt for Kotlin and google-java-format for Java.
 - **markdown**: Spotless `flexmark()` on `*.md`.
 - **lint**: detekt for Kotlin; Error Prone for Java.
-- **null-safety**: Kotlin's own types. Java: JSpecify `@NullMarked` in every `package-info.java`, checked by NullAway in Error Prone at error level.
+- **null-safety**: Kotlin's own types. Java: JSpecify `@NullMarked` in every `package-info.java`, checked by NullAway at error level.
 - **coverage**: JaCoCo XML from `./gradlew check`.
 
 ## JVM service
@@ -19,9 +19,10 @@
 
 ## REST API
 
-- Contract first: write `openapi.yaml`, generate the server interfaces (`interfaceOnly: true`), implement them. Lint it with Spectral and check breaking changes with oasdiff in CI.
+- Contract first: generate the server interfaces from `openapi.yaml` (`interfaceOnly: true`). CI lints it with Spectral and diffs it with oasdiff.
 - Every error is RFC 9457 Problem Details with a stable `type`.
-- Version in the path (`/api/v1`). Adding a field or endpoint is not breaking; a breaking change is a new version.
-- Never return an unbounded collection: paginate with `page`, `size` (capped) and `sort`, and return totals.
-- Unsafe POSTs that must not repeat (payments, orders) take an `Idempotency-Key` header and replay the stored response.
+- Version in the path (`/api/v1`). A breaking change is a new version.
+- Paginate every collection with `page`, capped `size` and `sort`, and return totals.
+- POSTs that must not repeat take an `Idempotency-Key` header and replay the stored response.
+- `_links` (Spring HATEOAS `linkTo`) list only the actions the resource's state and the caller's permissions allow. A feature flag adds or omits a link.
 - Validate request DTOs with `jakarta.validation`; never expose domain entities as JSON.
