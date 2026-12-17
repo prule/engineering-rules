@@ -1,6 +1,6 @@
 """Check that the rules files follow the agreed format.
 
-Errors fail the build: structure, word budget, vague words.
+Errors fail the build: structure, word budget, vague words, and a stack file that does not fill every role core.md lists.
 Warnings only report: a rule that names no file, command, path or number (judged by a reviewer).
 
     python3 scripts/check_rules.py [rules/*.md ...]
@@ -11,7 +11,8 @@ import sys
 from pathlib import Path
 
 # The always-loaded layer stays about 1,000 words: core plus one stack file.
-WORD_BUDGET = {"core.md": 1050}
+CORE = "core.md"
+WORD_BUDGET = {CORE: 1100}
 STACK_WORD_BUDGET = 300
 
 # Hedges and summaries that the evals showed agents ignore. Rules say must, never or prefer.
@@ -20,6 +21,9 @@ VAGUE = re.compile(
     re.IGNORECASE,
 )
 CONCRETE = re.compile(r"`|\d")
+# core.md lists the roles; every stack file names a tool for each, so no role is left abstract.
+ROLES_HEADING = "## Roles every stack file fills"
+ROLE = re.compile(r"^- \*\*([a-z-]+)\*\*:", re.MULTILINE)
 
 
 def check(name, text):
@@ -63,13 +67,36 @@ def check(name, text):
     return errors, warnings
 
 
+def required_roles(core_text):
+    """The roles listed under ROLES_HEADING in core.md."""
+    _, found, rest = core_text.partition(ROLES_HEADING + "\n")
+    return ROLE.findall(rest.split("\n## ")[0]) if found else []
+
+
+def check_roles(name, text, required):
+    """Errors for a stack file that misses a role, repeats one or names one core.md does not list."""
+    found = ROLE.findall(text)
+    errors = [f"{name}: no '- **{r}**:' line for the {r} role" for r in required if r not in found]
+    errors += [f"{name}: the {r} role appears more than once" for r in sorted(set(found)) if found.count(r) > 1]
+    errors += [f"{name}: '{r}' is not a role in core.md" for r in sorted(set(found) - set(required))]
+    return errors
+
+
 def main(paths):
     paths = paths or sorted(Path(__file__).resolve().parent.parent.glob("rules/*.md"))
     errors, warnings = [], []
-    for p in map(Path, paths):
-        e, w = check(p.name, p.read_text())
+    files = {p.name: p.read_text() for p in map(Path, paths)}
+    for name, text in files.items():
+        e, w = check(name, text)
         errors += e
         warnings += w
+    if CORE in files:
+        required = required_roles(files[CORE])
+        if not required:
+            errors.append(f"core.md: no roles under '{ROLES_HEADING}'")
+        for name, text in files.items():
+            if name != CORE:
+                errors += check_roles(name, text, required)
     for w in warnings:
         print(f"warning: {w}")
     for e in errors:

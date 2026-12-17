@@ -1,6 +1,14 @@
+## Tools
+
+- **build**: Gradle Kotlin DSL with the wrapper committed and every version in `gradle/libs.versions.toml`. `./run <task>` calls `./gradlew <task>`; build logic stays in Gradle.
+- **format**: Spotless with ktfmt for Kotlin and google-java-format for Java.
+- **lint**: detekt for Kotlin; Error Prone for Java.
+- **null-safety**: Kotlin's own types. Java: JSpecify `@NullMarked` in every `package-info.java`, checked by NullAway in Error Prone at error level.
+- **coverage**: JaCoCo XML from `./gradlew check`.
+
 ## JVM service
 
-- Kotlin + Spring Boot + Spring Data JDBC by default; Java when the project says so. Gradle Kotlin DSL with every version in `gradle/libs.versions.toml`, and the wrapper committed.
+- Kotlin + Spring Boot + Spring Data JDBC by default; Java when the project says so.
 - ArchUnit tests enforce that the domain imports no Spring, Jakarta or Jackson.
 - Prefer test slices (`@WebMvcTest`, `@DataJdbcTest`); one `@SpringBootTest` smoke test. Integration tests use Testcontainers with real Postgres, never H2.
 - `@Transactional` at the use-case boundary, never on a repository. One repository per aggregate root, returning domain objects.

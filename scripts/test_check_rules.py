@@ -1,6 +1,6 @@
 import unittest
 
-from check_rules import check
+from check_rules import check, check_roles, required_roles
 
 GOOD = "# Rules\n\nIntro.\n\n## Every repo\n\n- Commit `renovate.json`.\n"
 
@@ -43,6 +43,22 @@ class CheckRulesTest(unittest.TestCase):
         errors, warnings = check("web.md", GOOD + "- Keep it simple.\n")
         self.assertEqual(errors, [])
         self.assertIn("names no file", warnings[0])
+
+
+    def test_core_lists_the_roles_under_its_heading(self):
+        core = "## Roles every stack file fills\n\n- **lint**: a linter.\n- **format**: a formatter.\n\n## Next\n\n- **other**: x.\n"
+        self.assertEqual(required_roles(core), ["lint", "format"])
+
+    def test_a_stack_file_that_fills_every_role_passes(self):
+        self.assertEqual(check_roles("web.md", "- **lint**: oxlint.\n- **format**: Prettier.\n", ["lint", "format"]), [])
+
+    def test_a_missing_role_fails(self):
+        errors = check_roles("web.md", "- **lint**: oxlint.\n", ["lint", "format"])
+        self.assertEqual(errors, ["web.md: no '- **format**:' line for the format role"])
+
+    def test_a_repeated_or_unknown_role_fails(self):
+        errors = check_roles("web.md", "- **lint**: a.\n- **lint**: b.\n- **docs**: c.\n", ["lint"])
+        self.assertEqual(len(errors), 2)
 
 
 if __name__ == "__main__":

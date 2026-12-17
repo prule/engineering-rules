@@ -1,7 +1,14 @@
+## Tools
+
+- **build**: pnpm, never `npm` or `yarn`: `"packageManager": "pnpm@<exact>"`, Node pinned in `.node-version`, `pnpm install --frozen-lockfile` in CI. `./run <task>` calls `pnpm run <task>`; the commands live in `package.json` scripts.
+- **format**: Prettier. The pre-commit hook is Husky + lint-staged in place of `.githooks`.
+- **lint**: oxlint.
+- **null-safety**: TypeScript `strict` plus `noUncheckedIndexedAccess`. No `any`; use `unknown` and narrow.
+- **coverage**: lcov from Vitest.
+
 ## TypeScript and web apps
 
-- TypeScript `strict` plus `noUncheckedIndexedAccess`. No `any`; use `unknown` and narrow. No default exports unless a framework demands one.
-- Always `pnpm`: `"packageManager": "pnpm@<exact>"`, Node pinned in `.node-version`, `pnpm install --frozen-lockfile` in CI. Never `npm` or `yarn`.
+- No default exports unless a framework demands one.
 - Validate external data (API responses, env, `localStorage`) with Zod at the boundary.
 - Web apps: Vite + React + React Router, Tailwind + shadcn/ui, client-rendered and statically hosted. Vitest for units; Playwright e2e written as Screenplay (tasks and questions, no locators in test bodies).
 - A PWA ships a manifest, maskable icons, an offline fallback and a tested update prompt. Never cache authenticated API responses.

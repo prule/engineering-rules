@@ -2,13 +2,15 @@
 
 The engineering constitution as short rules files that an agent loads on every task. Each line names a file, a command, a path or a number.
 
-| File                           | Applies to                 |
-| ------------------------------ | -------------------------- |
-| [rules/core.md](rules/core.md) | every project              |
-| [rules/jvm.md](rules/jvm.md)   | JVM services and REST APIs |
-| [rules/web.md](rules/web.md)   | TypeScript and web apps    |
+| File                           | Applies to                        |
+| ------------------------------ | --------------------------------- |
+| [rules/core.md](rules/core.md) | every project, with no tool names |
+| [rules/jvm.md](rules/jvm.md)   | JVM services and REST APIs        |
+| [rules/web.md](rules/web.md)   | TypeScript and web apps           |
 
 ## Using it in a project
+
+`core.md` says what every repo needs (a formatter, a linter, null-safety, coverage) as roles. Each stack file names the tool that fills each role in its `## Tools` section.
 
 Vendor the repo as a git subtree and import the files that apply from the project's `CLAUDE.md`:
 
@@ -34,4 +36,4 @@ The longer pages, with the reasoning behind each rule, stay in [prule/principles
 - `./run setup`: install the pinned tools and the pre-commit hook.
 - `./run test`: format with Prettier, then check. `./run verify` checks without rewriting.
 
-`scripts/check_rules.py` checks the format of the rules files. These fail the build: a file that doesn't start with a heading, anything but `- ` bullets under a `## ` section, an empty section, a vague word (should, consider, try, ideally, e.g., etc., "as a role"), and going over the word budget (1,050 for `core.md`, 300 for a stack file). A rule that names no file, command, path or number is reported as a warning for a reviewer to judge.
+`scripts/check_rules.py` checks the format of the rules files. These fail the build: a file that doesn't start with a heading, anything but `- ` bullets under a `## ` section, an empty section, a vague word (should, consider, try, ideally, e.g., etc., "as a role"), going over the word budget (1,100 for `core.md`, 300 for a stack file), and a stack file that misses, repeats or invents a role from `core.md`'s list. A rule that names no file, command, path or number is reported as a warning for a reviewer to judge.

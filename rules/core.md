@@ -1,6 +1,6 @@
 # Engineering rules
 
-These rules apply to every project. A project's own docs (PRD, ADRs) win over them; record the deviation in an ADR (see Docs). "Must" and "never" are rules; "prefer" is a default.
+These rules apply to every project. Load them with the stack file for each language the repo uses (`jvm.md`, `web.md`). A project's own docs (PRD, ADRs) win over them; record the deviation in an ADR (see Docs). "Must" and "never" are rules; "prefer" is a default.
 
 ## Every change
 
@@ -17,14 +17,22 @@ These rules apply to every project. A project's own docs (PRD, ADRs) win over th
 
 ## Every repo
 
-- `./run` at the root, Bash with `set -euo pipefail`, shellcheck-clean, with exactly these tasks: `setup` (install pinned tools and dependencies, register hooks; safe to rerun), `dev`, `build`, `test` (format and fix, lint, unit tests), `verify` (check-only lint, build, every test; never rewrites when `CI` is set). A task that cannot apply exits 1 with one line saying why. Keep it thin: `./run` calls `pnpm run <task>` or `./gradlew <task>`; the commands live in `package.json` or Gradle.
+- `./run` at the root, Bash with `set -euo pipefail`, shellcheck-clean, with exactly these tasks: `setup` (install pinned tools and dependencies, register hooks; safe to rerun), `dev`, `build`, `test` (format and fix, lint, unit tests), `verify` (check-only lint, build, every test; never rewrites when `CI` is set). A task that cannot apply exits 1 with one line saying why. Keep it thin: each task calls the build tool's own task, as the stack's **build** role says; the commands live in the build tool's config, not in `./run`.
 - CI and the pre-push hook call `./run verify`, never the tools directly.
-- `.githooks/pre-commit` formats the staged files only and re-stages only those. `./run setup` registers it with `git config core.hooksPath .githooks`. Use Husky + lint-staged instead only where the repo already has a `package.json`.
-- One pinned formatter per language: Java google-java-format and Kotlin ktfmt (both via Spotless), TypeScript Prettier. CI fails on unformatted code. Commit an `.editorconfig`.
-- A linter with correctness rules only, each an error or off: Kotlin detekt, Java Error Prone, TypeScript oxlint. Never silence a finding without a reason on the same line.
-- Tests write a machine-readable coverage report: JaCoCo XML on the JVM, lcov for TypeScript.
+- `.githooks/pre-commit` formats the staged files only and re-stages only those. `./run setup` registers it with `git config core.hooksPath .githooks`. Use another hook only where the stack's **format** role names one.
+- Commit an `.editorconfig`.
 - A root `sonar-project.properties` naming sources, tests and the coverage report.
 - `renovate.json` with `config:recommended`, exact pins and Action digests pinned. No version ranges anywhere.
+
+## Roles every stack file fills
+
+- Each stack file's `## Tools` section has one `- **<role>**:` line per role below, naming the tool.
+- A language with no stack file: pick its standard tool per role and record the choices in an ADR.
+- **build**: one pinned build tool with a lockfile or version catalog; `./run <task>` calls its task.
+- **format**: one pinned formatter per language. CI fails on unformatted code.
+- **lint**: a linter with correctness rules only, each an error or off. Never silence a finding without a reason on the same line.
+- **null-safety**: nulls are checked at compile time, not found at run time.
+- **coverage**: tests write a machine-readable coverage report, named in `sonar-project.properties`.
 
 ## Writing code
 
