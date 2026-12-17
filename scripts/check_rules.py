@@ -26,12 +26,13 @@ ROLES_HEADING = "## Roles every stack file fills"
 ROLE = re.compile(r"^- \*\*([a-z-]+)\*\*:", re.MULTILINE)
 
 
-def check(name, text):
+def check(name: str, text: str) -> tuple[list[str], list[str]]:
     """Return (errors, warnings) for one rules file, each a list of 'name:line: message'."""
-    errors, warnings = [], []
+    errors: list[str] = []
+    warnings: list[str] = []
     lines = text.splitlines()
 
-    def err(n, msg):
+    def err(n: int, msg: str) -> None:
         errors.append(f"{name}:{n}: {msg}")
 
     # Stack files continue core.md, so they may start straight at a '## ' section.
@@ -50,11 +51,16 @@ def check(name, text):
                 err(n, "a rule must sit under a '## ' section")
             bullets += 1
             if not CONCRETE.search(line):
-                warnings.append(f"{name}:{n}: names no file, command, path or number: {line[2:60]}...")
+                warnings.append(
+                    f"{name}:{n}: names no file, command, path or number: {line[2:60]}..."
+                )
         elif line.strip() and section:
             err(n, "under a section, write rules only as '- ' bullets")
         if m := VAGUE.search(line):
-            err(n, f"vague word '{m.group(0)}': write must, never or prefer, and name the artefact")
+            err(
+                n,
+                f"vague word '{m.group(0)}': write must, never or prefer, and name the artefact",
+            )
     if section and not bullets:
         err(section, "section has no rules")
     if not section:
@@ -67,25 +73,39 @@ def check(name, text):
     return errors, warnings
 
 
-def required_roles(core_text):
+def required_roles(core_text: str) -> list[str]:
     """The roles listed under ROLES_HEADING in core.md."""
     _, found, rest = core_text.partition(ROLES_HEADING + "\n")
     return ROLE.findall(rest.split("\n## ")[0]) if found else []
 
 
-def check_roles(name, text, required):
+def check_roles(name: str, text: str, required: list[str]) -> list[str]:
     """Errors for a stack file that misses a role, repeats one or names one core.md does not list."""
-    found = ROLE.findall(text)
-    errors = [f"{name}: no '- **{r}**:' line for the {r} role" for r in required if r not in found]
-    errors += [f"{name}: the {r} role appears more than once" for r in sorted(set(found)) if found.count(r) > 1]
-    errors += [f"{name}: '{r}' is not a role in core.md" for r in sorted(set(found) - set(required))]
+    found: list[str] = ROLE.findall(text)
+    errors = [
+        f"{name}: no '- **{r}**:' line for the {r} role"
+        for r in required
+        if r not in found
+    ]
+    errors += [
+        f"{name}: the {r} role appears more than once"
+        for r in sorted(set(found))
+        if found.count(r) > 1
+    ]
+    errors += [
+        f"{name}: '{r}' is not a role in core.md"
+        for r in sorted(set(found) - set(required))
+    ]
     return errors
 
 
-def main(paths):
-    paths = paths or sorted(Path(__file__).resolve().parent.parent.glob("rules/*.md"))
-    errors, warnings = [], []
-    files = {p.name: p.read_text() for p in map(Path, paths)}
+def main(args: list[str]) -> int:
+    paths = [Path(a) for a in args] or sorted(
+        Path(__file__).resolve().parent.parent.glob("rules/*.md")
+    )
+    errors: list[str] = []
+    warnings: list[str] = []
+    files = {p.name: p.read_text() for p in paths}
     for name, text in files.items():
         e, w = check(name, text)
         errors += e

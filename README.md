@@ -34,7 +34,7 @@ The longer pages, with the reasoning behind each rule, stay in [prule/principles
 
 ## Tasks
 
-- `./run setup`: install the pinned tools and the pre-commit hook.
-- `./run test`: format with Prettier, then check. `./run verify` checks without rewriting.
+- `./run setup`: install the pinned tools and the git hooks. Needs uv and shellcheck.
+- `./run test`: format with ruff and mdformat, then check. `./run verify` checks without rewriting.
 
 `scripts/check_rules.py` checks the format of the rules files. These fail the build: a file that doesn't start with a heading, anything but `- ` bullets under a `## ` section, an empty section, a vague word (should, consider, try, ideally, e.g., etc., "as a role"), going over the word budget (1,100 for `core.md`, 300 for a stack file), and a stack file that misses, repeats or invents a role from `core.md`'s list. A rule that names no file, command, path or number is reported as a warning for a reviewer to judge.

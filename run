@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Project tasks: ./run <task>
 #
-#   setup    install the pinned tools and register the git hook
+#   setup    install the pinned tools and register the git hooks
 #   dev      not applicable (no app)
 #   build    not applicable (nothing ships)
 #   test     format, then check the rules files and the scripts
@@ -11,11 +11,37 @@ cd "$(dirname "$0")"
 
 task="${1:-help}"
 
+markdown() { git ls-files -z '*.md' | xargs -0 uv run mdformat "$@"; }
+
+check() {
+  shellcheck run .githooks/*
+  uv run ruff check
+  uv run pyright
+  uv run pytest -q
+  uv run python scripts/check_rules.py
+}
+
+verify() {
+  uv run ruff format --check
+  markdown --check
+  check
+}
+
 case "$task" in
-  setup) pnpm install && python3 -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt ;;
+  setup)
+    command -v uv >/dev/null || { echo "missing: uv 0.13.17 (pipx install uv==0.13.17)" >&2; exit 1; }
+    uv sync --locked
+    git config core.hooksPath .githooks
+    ;;
   dev | build) echo "$task: not applicable, this repo holds documents and ships nothing" >&2; exit 1 ;;
-  test) if [ -n "${CI:-}" ]; then pnpm run lint; else pnpm run test; fi ;;
-  verify) pnpm run lint ;;
+  test)
+    if [ -n "${CI:-}" ]; then verify; exit; fi
+    uv run ruff format
+    uv run ruff check --fix
+    markdown
+    check
+    ;;
+  verify) verify ;;
   help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' ;;
   *) echo "unknown task: $task" >&2; "$0" help >&2; exit 2 ;;
 esac
