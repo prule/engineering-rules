@@ -1,20 +1,21 @@
 #!/usr/bin/env bash
 # Project tasks: ./run <task>
 #
-#   setup    check the tools the tasks need
+#   setup    install the pinned tools and register the git hook
 #   dev      not applicable (no app)
 #   build    not applicable (nothing ships)
-#   test     shellcheck this script
-#   verify   the done-check: same as test
+#   test     format, then check the rules files and the scripts
+#   verify   the done-check: check only, never rewrites
 set -euo pipefail
 cd "$(dirname "$0")"
 
 task="${1:-help}"
 
 case "$task" in
-  setup) command -v shellcheck >/dev/null || { echo "missing: shellcheck" >&2; exit 1; }; echo ok ;;
+  setup) pnpm install ;;
   dev | build) echo "$task: not applicable, this repo holds documents and ships nothing" >&2; exit 1 ;;
-  test | verify) shellcheck run ;;
+  test) if [ -n "${CI:-}" ]; then pnpm run lint; else pnpm run test; fi ;;
+  verify) pnpm run lint ;;
   help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' ;;
   *) echo "unknown task: $task" >&2; "$0" help >&2; exit 2 ;;
 esac

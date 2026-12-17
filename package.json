@@ -1,0 +1,26 @@
+{
+  "name": "engineering-rules",
+  "private": true,
+  "packageManager": "pnpm@12.21.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "test": "prettier --write . && pnpm run check",
+    "lint": "prettier --check . && pnpm run check",
+    "check": "shellcheck run && jscpd && python3 -m unittest discover -s scripts -q && python3 scripts/check_rules.py",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown"
+  },
+  "devDependencies": {
+    "husky": "9.1.7",
+    "jscpd": "5.4.3",
+    "lint-staged": "17.7.0",
+    "prettier": "3.10.3"
+  }
+}
