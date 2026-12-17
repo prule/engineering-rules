@@ -54,7 +54,7 @@ These rules apply to every project. Load them with the stack file for each langu
 
 ## Docs
 
-- `CLAUDE.md` at the root, under 50 lines: the `./run` tasks, conventions that differ from these rules (with the ADR), gotchas, and files never to edit. Every command in it must work. Update it in the change that makes it wrong.
+- `CLAUDE.md` at the root, under 50 lines: the `./run` tasks, conventions that differ from these rules (with the ADR), gotchas, and files never to edit. Every command in it must work.
 - `README.md` fits one screen: what it is, how to run it (the `./run` tasks), required environment variables. Link, do not restate.
 
 - Write an ADR in `docs/adr/NNNN-short-noun-phrase.md` for any decision that is costly to reverse, and for any deviation from these rules. Status, context with the rejected options, decision, consequences including the bad ones. Never edit an accepted ADR; supersede it.
@@ -65,7 +65,8 @@ These rules apply to every project. Load them with the stack file for each langu
 ## Patterns: only when the problem has this shape
 
 - Rules are complex and contested: DDD with small aggregates, one per transaction, referenced by ID. Not for CRUD.
-- A domain model must stay free of persistence: a repository interface in the domain, in domain terms.
+- Real logic and more than one external dependency: ports and adapters, each port named for the domain's need, not the technology. One adapter per external system.
+- A domain model must stay free of persistence: a repository port in domain terms.
 - A state change must reach another system: write it to an outbox in the same transaction; consumers are idempotent.
 - You integrate something you do not control: translate at an anti-corruption layer; its types never enter the domain.
 - Reads and writes genuinely diverge: separate commands from queries. Start with the lowest level that works.
