@@ -2,6 +2,7 @@
 
 - **build**: uv, with `pyproject.toml`, a committed `uv.lock` and Python pinned in `.python-version`. `./run` calls `uv run ruff`, `uv run pyright` and `uv run pytest`; their settings live in `pyproject.toml`.
 - **format**: `ruff format`.
+- **markdown**: `mdformat` with `mdformat-gfm`, pinned in the dev group.
 - **lint**: `ruff check` with the `F` and `B` rule sets as errors.
 - **null-safety**: pyright in `strict` mode; narrow every `X | None` before use.
 - **coverage**: pytest-cov writing `coverage.xml`.

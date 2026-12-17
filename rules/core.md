@@ -26,10 +26,10 @@ These rules apply to every project. Load them with the stack file for each langu
 
 ## Roles every stack file fills
 
-- Each stack file's `## Tools` section has one `- **<role>**:` line per role below, naming the tool.
 - A language with no stack file: pick its standard tool per role and record the choices in an ADR.
 - **build**: one pinned build tool with a lockfile or version catalog; `./run <task>` calls its task.
 - **format**: one pinned formatter per language. CI fails on unformatted code.
+- **markdown**: one pinned formatter for `*.md` files. CI fails on unformatted Markdown.
 - **lint**: a linter with correctness rules only, each an error or off. Never silence a finding without a reason on the same line.
 - **null-safety**: nulls are checked at compile time, not found at run time.
 - **coverage**: tests write a machine-readable coverage report, named in `sonar-project.properties`.
@@ -56,7 +56,6 @@ These rules apply to every project. Load them with the stack file for each langu
 
 - `CLAUDE.md` at the root, under 50 lines: the `./run` tasks, conventions that differ from these rules (with the ADR), gotchas, and files never to edit. Every command in it must work.
 - `README.md` fits one screen: what it is, how to run it (the `./run` tasks), required environment variables. Link, do not restate.
-
 - Write an ADR in `docs/adr/NNNN-short-noun-phrase.md` for any decision that is costly to reverse, and for any deviation from these rules. Status, context with the rejected options, decision, consequences including the bad ones. Never edit an accepted ADR; supersede it.
 - Generate what can be generated (API docs, types, changelog). Never hand-edit generated files.
 - Update docs in the commit that makes them wrong.

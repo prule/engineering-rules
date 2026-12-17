@@ -1,6 +1,0 @@
-{
-  "path": ["scripts"],
-  "ignore": ["**/test_*.py"],
-  "threshold": 0,
-  "reporters": ["console"]
-}

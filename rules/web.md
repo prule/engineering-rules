@@ -2,6 +2,7 @@
 
 - **build**: pnpm, never `npm` or `yarn`: `"packageManager": "pnpm@<exact>"`, Node pinned in `.node-version`, `pnpm install --frozen-lockfile` in CI. `./run <task>` calls `pnpm run <task>`; the commands live in `package.json` scripts.
 - **format**: Prettier. The pre-commit hook is Husky + lint-staged in place of `.githooks`.
+- **markdown**: Prettier, as for the code.
 - **lint**: oxlint.
 - **null-safety**: TypeScript `strict` plus `noUncheckedIndexedAccess`. No `any`; use `unknown` and narrow.
 - **coverage**: lcov from Vitest.

@@ -1,3 +1,0 @@
-[run]
-source = scripts
-omit = scripts/test_*.py
