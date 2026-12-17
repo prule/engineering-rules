@@ -12,7 +12,7 @@ cd "$(dirname "$0")"
 task="${1:-help}"
 
 case "$task" in
-  setup) pnpm install ;;
+  setup) pnpm install && python3 -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt ;;
   dev | build) echo "$task: not applicable, this repo holds documents and ships nothing" >&2; exit 1 ;;
   test) if [ -n "${CI:-}" ]; then pnpm run lint; else pnpm run test; fi ;;
   verify) pnpm run lint ;;
