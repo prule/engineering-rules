@@ -1,6 +1,5 @@
 ## TypeScript and web apps
 
-
 - TypeScript `strict` plus `noUncheckedIndexedAccess`. No `any`; use `unknown` and narrow. No default exports unless a framework demands one.
 - Always `pnpm`: `"packageManager": "pnpm@<exact>"`, Node pinned in `.node-version`, `pnpm install --frozen-lockfile` in CI. Never `npm` or `yarn`.
 - Validate external data (API responses, env, `localStorage`) with Zod at the boundary.

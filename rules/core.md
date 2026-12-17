@@ -4,7 +4,6 @@ These rules apply to every project. A project's own docs (PRD, ADRs) win over th
 
 ## Every change
 
-
 - Do what was asked. No extra endpoints, options, flags or "future-proof" parameters. If you think something will be needed, say so in your report.
 - One purpose per change. Report problems outside the task with their location; do not fix them unasked.
 - Put a refactor, a mass reformat and a behaviour change in separate commits. The build passes after every commit.
@@ -18,7 +17,6 @@ These rules apply to every project. A project's own docs (PRD, ADRs) win over th
 
 ## Every repo
 
-
 - `./run` at the root, Bash with `set -euo pipefail`, shellcheck-clean, with exactly these tasks: `setup` (install pinned tools and dependencies, register hooks; safe to rerun), `dev`, `build`, `test` (format and fix, lint, unit tests), `verify` (check-only lint, build, every test; never rewrites when `CI` is set). A task that cannot apply exits 1 with one line saying why. Keep it thin: `./run` calls `pnpm run <task>` or `./gradlew <task>`; the commands live in `package.json` or Gradle.
 - CI and the pre-push hook call `./run verify`, never the tools directly.
 - `.githooks/pre-commit` formats the staged files only and re-stages only those. `./run setup` registers it with `git config core.hooksPath .githooks`. Use Husky + lint-staged instead only where the repo already has a `package.json`.
@@ -30,7 +28,6 @@ These rules apply to every project. A project's own docs (PRD, ADRs) win over th
 
 ## Writing code
 
-
 - Prefer the simplest thing that solves the stated problem: a function over a class, the standard library over a dependency. No abstraction without a second real caller.
 - Business rules live in the domain, which imports no framework, ORM, HTTP or SDK type. Handlers parse, delegate and render; they hold no business rules.
 - Pass dependencies in through the constructor; wire them in one place at the edge. Never field injection. Pass the clock, randomness and IDs in; never call them inside domain logic.
@@ -41,7 +38,6 @@ These rules apply to every project. A project's own docs (PRD, ADRs) win over th
 - Comment only why, never what. Delete commented-out code. A `TODO` carries an issue reference.
 
 ## Tests
-
 
 - Test behaviour through the public interface. Name each test for the rule it protects.
 - Many fast tests of the logic, few wiring tests, a handful of end-to-end journeys.
@@ -59,7 +55,6 @@ These rules apply to every project. A project's own docs (PRD, ADRs) win over th
 - Diagrams are Mermaid, next to the prose, with labelled edges.
 
 ## Patterns: only when the problem has this shape
-
 
 - Rules are complex and contested: DDD with small aggregates, one per transaction, referenced by ID. Not for CRUD.
 - A domain model must stay free of persistence: a repository interface in the domain, in domain terms.

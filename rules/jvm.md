@@ -1,6 +1,5 @@
 ## JVM service
 
-
 - Kotlin + Spring Boot + Spring Data JDBC by default; Java when the project says so. Gradle Kotlin DSL with every version in `gradle/libs.versions.toml`, and the wrapper committed.
 - ArchUnit tests enforce that the domain imports no Spring, Jakarta or Jackson.
 - Prefer test slices (`@WebMvcTest`, `@DataJdbcTest`); one `@SpringBootTest` smoke test. Integration tests use Testcontainers with real Postgres, never H2.
@@ -9,7 +8,6 @@
 - Expose the deployed version at `/actuator/info`. Migrations are forward-only; never edit an applied one.
 
 ## REST API
-
 
 - Contract first: write `openapi.yaml`, generate the server interfaces (`interfaceOnly: true`), implement them. Lint it with Spectral and check breaking changes with oasdiff in CI.
 - Every error is RFC 9457 Problem Details with a stable `type`.
