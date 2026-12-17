@@ -2,11 +2,12 @@
 
 The engineering constitution as short rules files that an agent loads on every task. Each line names a file, a command, a path or a number.
 
-| File                           | Applies to                        |
-| ------------------------------ | --------------------------------- |
-| [rules/core.md](rules/core.md) | every project, with no tool names |
-| [rules/jvm.md](rules/jvm.md)   | JVM services and REST APIs        |
-| [rules/web.md](rules/web.md)   | TypeScript and web apps           |
+| File                               | Applies to                        |
+| ---------------------------------- | --------------------------------- |
+| [rules/core.md](rules/core.md)     | every project, with no tool names |
+| [rules/jvm.md](rules/jvm.md)       | JVM services and REST APIs        |
+| [rules/web.md](rules/web.md)       | TypeScript and web apps           |
+| [rules/python.md](rules/python.md) | Python projects and scripts       |
 
 ## Using it in a project
 
