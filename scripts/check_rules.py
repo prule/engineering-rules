@@ -12,7 +12,7 @@ from pathlib import Path
 
 # The always-loaded layer stays about 1,000 words: core plus one stack file.
 CORE = "core.md"
-WORD_BUDGET = {CORE: 1100}
+WORD_BUDGET = {CORE: 1100, "jvm.md": 350}
 STACK_WORD_BUDGET = 300
 
 # Hedges and summaries that the evals showed agents ignore. Rules say must, never or prefer.
