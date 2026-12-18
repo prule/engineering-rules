@@ -102,6 +102,7 @@ def check_roles(name: str, text: str, required: list[str]) -> list[str]:
 
 
 def main(args: list[str]) -> int:
+    """Check the given rules files, or every file in rules/; return 1 if any has an error."""
     paths = [Path(a) for a in args] or sorted(
         Path(__file__).resolve().parent.parent.glob("rules/*.md")
     )
