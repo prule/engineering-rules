@@ -43,7 +43,7 @@ These rules apply to every project. Load them with `security.md`, `operations.md
 - Expected failures are named domain errors in the signature or a sealed result, not `null` or a generic exception. A programmer error (a broken invariant, an impossible state) crashes; assert invariants where they are established. Never swallow an error: no empty `catch`, and never a default value or empty result in place of a failure. Error messages name what failed, the value seen and what was expected.
 - Validate configuration at startup and fail to boot on anything missing.
 - Data is immutable by default: a value object never changes after construction, and a function never mutates its arguments.
-- Optimise only against a number: state the metric, its current value and the target, profile to find the slowest path, then re-measure. Revert a change with no meaningful gain, and report the before and after numbers.
+- Optimise only against a number: state the metric, its current value and the target, profile to find the slowest path, then re-measure. Revert a change with no meaningful gain, and report the before and after numbers. Add a cache only against such a number, and measure its hit rate.
 - Comment only why, never what. Delete commented-out code. A `TODO` carries an issue reference.
 
 ## Patterns: only when the problem has this shape
