@@ -22,7 +22,7 @@
 - Contract first: generate the server interfaces from `openapi.yaml` (`interfaceOnly: true`). CI lints it with Spectral and diffs it with oasdiff.
 - Every error is RFC 9457 Problem Details with a stable `type`, mapped from domain errors in a `@RestControllerAdvice`. Never let a persistence or framework exception, a stack trace or SQL reach the client.
 - Version in the path (`/api/v1`). A breaking change is a new version.
-- Paginate every collection with `page`, capped `size` and `sort`, and return totals.
+- Never return an unbounded collection: paginate with `page`, capped `size` and `sort` (`sort=-createdAt` for descending). Return total items and pages, with `next` and `prev` in `_links`.
 - POSTs that must not repeat take an `Idempotency-Key` header and replay the stored response.
 - `_links` (Spring HATEOAS `linkTo`) list only the actions the resource's state and the caller's permissions allow. A feature flag adds or omits a link.
 - Validate request DTOs with `jakarta.validation`; never expose domain entities as JSON.
