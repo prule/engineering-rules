@@ -48,6 +48,13 @@ These rules apply to every project. Load them with `security.md`, `operations.md
 - Optimise only against a number: state the metric, its current value and the target, profile to find the slowest path, then re-measure. Revert a change with no meaningful gain, and report the before and after numbers. Add a cache only against such a number, and measure its hit rate.
 - Comment only why, never what. Delete commented-out code. A `TODO` carries an issue reference.
 
+## Time, money and language
+
+- Timestamps are UTC, sent as ISO-8601 with an offset (`2026-06-27T17:33:34Z`). Only the presentation layer converts them, to the user's zone, never the server's.
+- A date with no time (a birthday) is a date type, never a midnight timestamp. A future appointment stores its IANA zone (`Europe/London`) with the instant.
+- Money is an integer in minor units (`1050` for 10.50) or a decimal type, never a binary float, and always carries its currency. Round once, at presentation.
+- With more than one language, user-facing strings live in a message file with named placeholders. Never build a sentence from fragments. Layouts allow 30% longer text.
+
 ## Patterns: only when the problem has this shape
 
 - Rules are complex and contested: DDD with small aggregates, one per transaction, referenced by ID. Not for CRUD.

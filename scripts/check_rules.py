@@ -14,7 +14,7 @@ from pathlib import Path
 CORE = "core.md"
 # Loaded by every repo next to core.md, so they fill no roles.
 NO_ROLES = {CORE, "security.md", "operations.md", "testing.md", "docs.md"}
-WORD_BUDGET = {CORE: 1100, "jvm.md": 350}
+WORD_BUDGET = {CORE: 1200, "jvm.md": 350}
 STACK_WORD_BUDGET = 300
 
 # Hedges and summaries that the evals showed agents ignore. Rules say must, never or prefer.

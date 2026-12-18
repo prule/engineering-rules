@@ -19,4 +19,4 @@
 - ARIA only where native HTML falls short. Modals trap focus, close on `Escape` and return focus to their opener.
 - Every `<img>` has `alt`: `alt=""` when decorative. Headings descend in order. A skip link to the main content; honour `prefers-reduced-motion`.
 - Every Playwright journey runs `@axe-core/playwright` and fails on any violation.
-- Store time in UTC and money as integer minor units.
+- Format dates and money with `Intl.DateTimeFormat` and `Intl.NumberFormat`. Translations use `react-i18next` with `en.json`.
