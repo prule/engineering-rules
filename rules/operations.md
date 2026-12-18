@@ -1,6 +1,9 @@
 ## Operations: every service
 
 - Logs are structured JSON, one event per line, each with the trace ID. Log the decision and its inputs; never a secret, a token or personal data.
+- Log an error once, where it is handled; otherwise let it propagate. Never catch, log and rethrow.
+- Request and error logging lives at the edge (a filter or middleware), never in the domain.
+- `ERROR` only for what a person must act on, `WARN` for a degraded but working state, `INFO` for business events, `DEBUG` off in production.
 - Pass the trace ID (W3C `traceparent`) through every inbound and outbound call.
 - Every outbound call has a connect and a read timeout. Never rely on a library's default.
 - Retry only idempotent operations, with exponential backoff, jitter and at most 3 attempts.
