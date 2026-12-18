@@ -106,7 +106,7 @@ def test_a_core_with_no_roles_fails(
     assert "no roles under" in capsys.readouterr().err
 
 
-def test_security_and_operations_need_no_roles_but_a_stack_file_does(
+def test_cross_cutting_files_need_no_roles_but_a_stack_file_does(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     (tmp_path / "core.md").write_text(
@@ -114,9 +114,11 @@ def test_security_and_operations_need_no_roles_but_a_stack_file_does(
     )
     (tmp_path / "security.md").write_text(GOOD)
     (tmp_path / "operations.md").write_text(GOOD)
+    (tmp_path / "testing.md").write_text(GOOD)
     (tmp_path / "web.md").write_text(GOOD)
     assert main([str(p) for p in sorted(tmp_path.iterdir())]) == 1
     err = capsys.readouterr().err
     assert "web.md: no '- **lint**:'" in err
     assert "security.md" not in err
     assert "operations.md" not in err
+    assert "testing.md" not in err

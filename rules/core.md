@@ -1,6 +1,6 @@
 # Engineering rules
 
-These rules apply to every project. Load them with `security.md`, `operations.md` and the stack file for each language the repo uses (`jvm.md`, `web.md`, `python.md`). A project's own docs (PRD, ADRs) win over them; record the deviation in an ADR (see Docs). "Must" and "never" are rules; "prefer" is a default.
+These rules apply to every project. Load them with `security.md`, `operations.md`, `testing.md` and the stack file for each language the repo uses (`jvm.md`, `web.md`, `python.md`). A project's own docs (PRD, ADRs) win over them; record the deviation in an ADR (see Docs). "Must" and "never" are rules; "prefer" is a default.
 
 ## Every change
 
@@ -44,13 +44,6 @@ These rules apply to every project. Load them with `security.md`, `operations.md
 - Validate configuration at startup and fail to boot on anything missing.
 - Do not optimise without a measurement before and after.
 - Comment only why, never what. Delete commented-out code. A `TODO` carries an issue reference.
-
-## Tests
-
-- Test behaviour through the public interface. Name each test for the rule it protects.
-- Many fast tests of the logic, few wiring tests, a handful of end-to-end journeys.
-- Deterministic: no real clock, network, sleeps or shared mutable state.
-- Prefer fakes to mocks. Double only what you do not own or what is slow. Every fake has a contract test run against the real adapter too.
 
 ## Docs
 

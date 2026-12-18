@@ -10,7 +10,6 @@
 ## Python
 
 - Type hints on every function signature. No `Any`; take `object` and narrow.
-- Tests use pytest and its fixtures, never `unittest`.
 - Parse external data (JSON, environment, CLI arguments) into a dataclass or Pydantic model at the boundary; no raw `dict` past it.
 - Never a bare `except:`, and never `except Exception: pass`.
 - Paths are `pathlib.Path`. `subprocess` takes a list of arguments, never `shell=True`.

@@ -13,7 +13,7 @@ from pathlib import Path
 # The always-loaded layer stays about 1,000 words: core plus one stack file.
 CORE = "core.md"
 # Loaded by every repo next to core.md, so they fill no roles.
-NO_ROLES = {CORE, "security.md", "operations.md"}
+NO_ROLES = {CORE, "security.md", "operations.md", "testing.md"}
 WORD_BUDGET = {CORE: 1100, "jvm.md": 350}
 STACK_WORD_BUDGET = 300
 
