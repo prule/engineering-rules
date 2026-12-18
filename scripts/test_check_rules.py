@@ -115,6 +115,7 @@ def test_cross_cutting_files_need_no_roles_but_a_stack_file_does(
     (tmp_path / "security.md").write_text(GOOD)
     (tmp_path / "operations.md").write_text(GOOD)
     (tmp_path / "testing.md").write_text(GOOD)
+    (tmp_path / "docs.md").write_text(GOOD)
     (tmp_path / "web.md").write_text(GOOD)
     assert main([str(p) for p in sorted(tmp_path.iterdir())]) == 1
     err = capsys.readouterr().err
@@ -122,3 +123,4 @@ def test_cross_cutting_files_need_no_roles_but_a_stack_file_does(
     assert "security.md" not in err
     assert "operations.md" not in err
     assert "testing.md" not in err
+    assert "docs.md" not in err

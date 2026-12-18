@@ -1,6 +1,6 @@
 # Engineering rules
 
-These rules apply to every project. Load them with `security.md`, `operations.md`, `testing.md` and the stack file for each language the repo uses (`jvm.md`, `web.md`, `python.md`). A project's own docs (PRD, ADRs) win over them; record the deviation in an ADR (see Docs). "Must" and "never" are rules; "prefer" is a default.
+These rules apply to every project. Load them with `security.md`, `operations.md`, `testing.md`, `docs.md` and the stack file for each language the repo uses (`jvm.md`, `web.md`, `python.md`). A project's own docs (PRD, ADRs) win over them; record the deviation in an ADR (see `docs.md`). "Must" and "never" are rules; "prefer" is a default.
 
 ## Every change
 
@@ -44,15 +44,6 @@ These rules apply to every project. Load them with `security.md`, `operations.md
 - Validate configuration at startup and fail to boot on anything missing.
 - Do not optimise without a measurement before and after.
 - Comment only why, never what. Delete commented-out code. A `TODO` carries an issue reference.
-
-## Docs
-
-- `CLAUDE.md` at the root, under 50 lines: the `./run` tasks, conventions that differ from these rules (with the ADR), gotchas, and files never to edit. Every command in it must work.
-- `README.md` fits one screen: what it is, how to run it (the `./run` tasks), required environment variables. Link, do not restate.
-- Write an ADR in `docs/adr/NNNN-short-noun-phrase.md` for any decision that is costly to reverse, and for any deviation from these rules. Status, context with the rejected options, decision, consequences including the bad ones. Never edit an accepted ADR; supersede it.
-- Generate what can be generated (API docs, types, changelog). Never hand-edit generated files.
-- Update docs in the commit that makes them wrong.
-- Diagrams are Mermaid, next to the prose, with labelled edges.
 
 ## Patterns: only when the problem has this shape
 
