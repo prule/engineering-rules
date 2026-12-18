@@ -8,7 +8,7 @@ These rules apply to every project. Load them with `security.md`, `operations.md
 - One purpose per change. Report problems outside the task with their location; do not fix them unasked.
 - Put a refactor, a mass reformat and a behaviour change in separate commits. The build passes after every commit.
 - Commits are Conventional Commits: `type(scope): summary`, imperative, lower case, under 72 characters. The body says why. Breaking changes carry a `BREAKING CHANGE:` footer. `feat` and `fix` are user-visible only; internal restructuring is `refactor`.
-- release-please in CI generates `CHANGELOG.md`, the semantic version and the tag from the commit types.
+- In a repo that ships releases, release-please in CI generates `CHANGELOG.md`, the semantic version and the tag from the commit types.
 - Done means `./run verify` passed and you show its result. For a UI change, run the app and look at it. Report what you did not verify.
 - A behaviour change comes with a test that fails without it. A bug fix starts with the failing test.
 - Never weaken a test, lint rule or gate to make it pass, and never bypass a hook (`--no-verify`). Fix the cause or report it.
