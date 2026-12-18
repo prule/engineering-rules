@@ -38,7 +38,7 @@ These rules apply to every project. Load them with `security.md`, `operations.md
 
 - Prefer the simplest thing that solves the stated problem: a function over a class, the standard library over a dependency. No abstraction without a second real caller.
 - Business rules live in the domain, which imports no framework, ORM, HTTP or SDK type. Handlers parse, delegate and render; they hold no business rules.
-- Pass dependencies in through the constructor; wire them in one place at the edge. Never field injection. Pass the clock, randomness and IDs in; never call them inside domain logic.
+- Pass dependencies in through the constructor; wire them in one place at the edge. Never field injection, a global or singleton, or a class constructing its own dependencies. Tests inject doubles the same way, never by patching. Pass the clock, randomness and IDs in; never call them inside domain logic.
 - Validate input at the boundary and turn it into a type that proves it (`Email`, not `String`). Wrap primitives that carry meaning. A value object validates in its constructor; validation annotations stay on DTOs, never on domain types. Use enums or sealed types, not magic strings. Immutable by default.
 - Expected failures are named domain errors in the signature or a sealed result, not `null` or a generic exception. A programmer error (a broken invariant, an impossible state) crashes; assert invariants where they are established. Never swallow an error: no empty `catch`, and never a default value or empty result in place of a failure. Error messages name what failed, the value seen and what was expected.
 - Validate configuration at startup and fail to boot on anything missing.
