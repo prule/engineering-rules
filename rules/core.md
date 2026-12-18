@@ -40,7 +40,7 @@ These rules apply to every project. Load them with `security.md`, `operations.md
 - Business rules live in the domain, which imports no framework, ORM, HTTP or SDK type. Handlers parse, delegate and render; they hold no business rules.
 - Pass dependencies in through the constructor; wire them in one place at the edge. Never field injection. Pass the clock, randomness and IDs in; never call them inside domain logic.
 - Validate input at the boundary and turn it into a type that proves it (`Email`, not `String`). Wrap primitives that carry meaning. Use enums or sealed types, not magic strings. Immutable by default.
-- Expected failures are named domain errors in the signature or a sealed result, not `null` or a generic exception. Never swallow an error: no empty `catch`. Error messages name what failed, the value seen and what was expected.
+- Expected failures are named domain errors in the signature or a sealed result, not `null` or a generic exception. A programmer error (a broken invariant, an impossible state) crashes; assert invariants where they are established. Never swallow an error: no empty `catch`, and never a default value or empty result in place of a failure. Error messages name what failed, the value seen and what was expected.
 - Validate configuration at startup and fail to boot on anything missing.
 - Optimise only against a number: state the metric, its current value and the target, profile to find the slowest path, then re-measure. Revert a change with no meaningful gain, and report the before and after numbers.
 - Comment only why, never what. Delete commented-out code. A `TODO` carries an issue reference.
