@@ -12,6 +12,8 @@ from pathlib import Path
 
 # The always-loaded layer stays about 1,000 words: core plus one stack file.
 CORE = "core.md"
+# Loaded by every repo next to core.md, so it fills no roles.
+SECURITY = "security.md"
 WORD_BUDGET = {CORE: 1100, "jvm.md": 350}
 STACK_WORD_BUDGET = 300
 
@@ -115,7 +117,7 @@ def main(args: list[str]) -> int:
         if not required:
             errors.append(f"core.md: no roles under '{ROLES_HEADING}'")
         for name, text in files.items():
-            if name != CORE:
+            if name not in (CORE, SECURITY):
                 errors += check_roles(name, text, required)
     for w in warnings:
         print(f"warning: {w}")

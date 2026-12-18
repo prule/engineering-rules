@@ -1,6 +1,6 @@
 # engineering-rules
 
-The engineering rules that projects load into their own `CLAUDE.md`. This repo follows them too: `rules/core.md` plus `rules/python.md`.
+The engineering rules that projects load into their own `CLAUDE.md`. This repo follows them too: `rules/core.md`, `rules/security.md` and `rules/python.md`.
 
 ## Tasks
 
@@ -10,8 +10,8 @@ The engineering rules that projects load into their own `CLAUDE.md`. This repo f
 ## Conventions
 
 - `./run` calls `uv run` directly, as `python.md` says; tool settings live in `pyproject.toml`.
-- `scripts/check_rules.py` checks every file in `rules/`. A stack file needs a `## Tools` section with one `- **<role>**:` line per role in `core.md`.
-- Each rules file has a word budget (1,100 for `core.md`, 350 for `jvm.md`, 300 for the other stack files). Cut words before raising a budget.
+- `scripts/check_rules.py` checks every file in `rules/`. `security.md` fills no roles. A stack file needs a `## Tools` section with one `- **<role>**:` line per role in `core.md`.
+- Each rules file has a word budget (1,100 for `core.md`, 350 for `jvm.md`, 300 for each other file). Cut words before raising a budget.
 - A blank line between two bullets makes mdformat space out the whole list. Keep lists tight.
 
 ## Never edit

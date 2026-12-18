@@ -2,12 +2,13 @@
 
 The engineering constitution as short rules files that an agent loads on every task. Each line names a file, a command, a path or a number.
 
-| File                               | Applies to                        |
-| ---------------------------------- | --------------------------------- |
-| [rules/core.md](rules/core.md)     | every project, with no tool names |
-| [rules/jvm.md](rules/jvm.md)       | JVM services and REST APIs        |
-| [rules/web.md](rules/web.md)       | TypeScript and web apps           |
-| [rules/python.md](rules/python.md) | Python projects and scripts       |
+| File                                   | Applies to                              |
+| -------------------------------------- | --------------------------------------- |
+| [rules/core.md](rules/core.md)         | every project, with no tool names       |
+| [rules/security.md](rules/security.md) | every project, with a section per stack |
+| [rules/jvm.md](rules/jvm.md)           | JVM services and REST APIs              |
+| [rules/web.md](rules/web.md)           | TypeScript and web apps                 |
+| [rules/python.md](rules/python.md)     | Python projects and scripts             |
 
 ## Using it in a project
 
@@ -21,6 +22,7 @@ git subtree add --prefix docs/rules https://github.com/prule/engineering-rules.g
 
 ```markdown
 @docs/rules/rules/core.md
+@docs/rules/rules/security.md
 @docs/rules/rules/web.md
 ```
 
@@ -37,4 +39,4 @@ The longer pages, with the reasoning behind each rule, stay in [prule/principles
 - `./run setup`: install the pinned tools and the git hooks. Needs uv and shellcheck.
 - `./run test`: format with ruff and mdformat, then check. `./run verify` checks without rewriting.
 
-`scripts/check_rules.py` checks the format of the rules files. These fail the build: a file that doesn't start with a heading, anything but `- ` bullets under a `## ` section, an empty section, a vague word (should, consider, try, ideally, e.g., etc., "as a role"), going over the word budget (1,100 for `core.md`, 350 for `jvm.md`, 300 for the other stack files), and a stack file that misses, repeats or invents a role from `core.md`'s list. A rule that names no file, command, path or number is reported as a warning for a reviewer to judge.
+`scripts/check_rules.py` checks the format of the rules files. These fail the build: a file that doesn't start with a heading, anything but `- ` bullets under a `## ` section, an empty section, a vague word (should, consider, try, ideally, e.g., etc., "as a role"), going over the word budget (1,100 for `core.md`, 350 for `jvm.md`, 300 for each other file), and a stack file that misses, repeats or invents a role from `core.md`'s list. A rule that names no file, command, path or number is reported as a warning for a reviewer to judge.

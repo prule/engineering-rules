@@ -104,3 +104,17 @@ def test_a_core_with_no_roles_fails(
     core.write_text(GOOD)
     assert main([str(core)]) == 1
     assert "no roles under" in capsys.readouterr().err
+
+
+def test_security_needs_no_roles_but_a_stack_file_does(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "core.md").write_text(
+        "## Roles every stack file fills\n\n- **lint**: `x`.\n"
+    )
+    (tmp_path / "security.md").write_text(GOOD)
+    (tmp_path / "web.md").write_text(GOOD)
+    assert main([str(p) for p in sorted(tmp_path.iterdir())]) == 1
+    err = capsys.readouterr().err
+    assert "web.md: no '- **lint**:'" in err
+    assert "security.md" not in err
