@@ -1,6 +1,6 @@
 # Engineering rules
 
-These rules apply to every project. Load them with `security.md` and the stack file for each language the repo uses (`jvm.md`, `web.md`, `python.md`). A project's own docs (PRD, ADRs) win over them; record the deviation in an ADR (see Docs). "Must" and "never" are rules; "prefer" is a default.
+These rules apply to every project. Load them with `security.md`, `operations.md` and the stack file for each language the repo uses (`jvm.md`, `web.md`, `python.md`). A project's own docs (PRD, ADRs) win over them; record the deviation in an ADR (see Docs). "Must" and "never" are rules; "prefer" is a default.
 
 ## Every change
 

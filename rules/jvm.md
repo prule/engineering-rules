@@ -14,8 +14,7 @@
 - ArchUnit tests enforce that the domain imports no Spring, Jakarta or Jackson.
 - Prefer test slices (`@WebMvcTest`, `@JooqTest`); one `@SpringBootTest` smoke test. Integration tests use Testcontainers with real Postgres, never H2.
 - `@Transactional` at the use-case boundary, never on a repository. One repository per aggregate root, returning domain objects.
-- Configuration via `@ConfigurationProperties`. Structured JSON logs with a correlation ID; never log personal data.
-- Expose the deployed version at `/actuator/info`. Flyway migrations are forward-only; never edit an applied one.
+- Configuration via `@ConfigurationProperties`. Flyway migrations are forward-only; never edit an applied one.
 
 ## REST API
 

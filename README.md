@@ -2,13 +2,14 @@
 
 The engineering constitution as short rules files that an agent loads on every task. Each line names a file, a command, a path or a number.
 
-| File                                   | Applies to                              |
-| -------------------------------------- | --------------------------------------- |
-| [rules/core.md](rules/core.md)         | every project, with no tool names       |
-| [rules/security.md](rules/security.md) | every project, with a section per stack |
-| [rules/jvm.md](rules/jvm.md)           | JVM services and REST APIs              |
-| [rules/web.md](rules/web.md)           | TypeScript and web apps                 |
-| [rules/python.md](rules/python.md)     | Python projects and scripts             |
+| File                                       | Applies to                                             |
+| ------------------------------------------ | ------------------------------------------------------ |
+| [rules/core.md](rules/core.md)             | every project, with no tool names                      |
+| [rules/security.md](rules/security.md)     | every project, with a section per stack                |
+| [rules/operations.md](rules/operations.md) | observability and resilience, with a section per stack |
+| [rules/jvm.md](rules/jvm.md)               | JVM services and REST APIs                             |
+| [rules/web.md](rules/web.md)               | TypeScript and web apps                                |
+| [rules/python.md](rules/python.md)         | Python projects and scripts                            |
 
 ## Using it in a project
 
@@ -23,6 +24,7 @@ git subtree add --prefix docs/rules https://github.com/prule/engineering-rules.g
 ```markdown
 @docs/rules/rules/core.md
 @docs/rules/rules/security.md
+@docs/rules/rules/operations.md
 @docs/rules/rules/web.md
 ```
 

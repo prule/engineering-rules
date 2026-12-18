@@ -1,0 +1,22 @@
+## Operations: every service
+
+- Logs are structured JSON, one event per line, each with the trace ID. Log the decision and its inputs; never a secret, a token or personal data.
+- Pass the trace ID (W3C `traceparent`) through every inbound and outbound call.
+- Every outbound call has a connect and a read timeout. Never rely on a library's default.
+- Retry only idempotent operations, with exponential backoff, jitter and at most 3 attempts.
+- A call to a system you don't control goes through a circuit breaker with a defined fallback.
+
+## Operations: JVM
+
+- Actuator liveness and readiness groups; readiness fails while a dependency is down. Only `health` is public; secure every other Actuator endpoint.
+- Expose the deployed version at `/actuator/info`.
+- Micrometer for metrics, OpenTelemetry for traces.
+- Resilience4j for circuit breakers and retries.
+- `server.shutdown=graceful` with a drain period in `spring.lifecycle.timeout-per-shutdown-phase`.
+- Set Hikari's `maximumPoolSize` against the database's connection limit, never the default.
+
+## Operations: web
+
+- An error boundary around each major region (navigation, main content, each significant widget), never only around the whole app.
+- An optimistic update rolls back visibly on failure.
+- Show when the user is offline and when work is queued.
