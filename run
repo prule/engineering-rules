@@ -18,6 +18,7 @@ check() {
   uv run ruff check
   uv run pyright
   uv run pytest -q
+  uv run pip-audit
   uv run python scripts/check_rules.py
 }
 
