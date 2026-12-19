@@ -1,6 +1,6 @@
 # engineering-rules
 
-The engineering constitution as short rules files that an agent loads on every task. Each line names a file, a command, a path or a number.
+The engineering constitution as short rules files that an agent loads on every task. Each rule is specific: where it can, it names a file, a command, a path or a number.
 
 | File                                       | Applies to                                             |
 | ------------------------------------------ | ------------------------------------------------------ |
@@ -45,6 +45,19 @@ Pull updates with `git subtree pull` and the same arguments. Never edit the vend
 Experiments with Claude Code found that about 1,000 words of concrete rules did everything a 22,000-word set of pages did, on a JVM service and a React PWA, for 15–16% less. A rule written as a summary ("Renovate, as a role") was ignored. The same rule written as a file to create ("`renovate.json` with `config:recommended`") was followed every time.
 
 The longer pages, with the reasoning behind each rule, stay in [prule/principles](https://github.com/prule/principles).
+
+## Writing a rule
+
+`scripts/check_rules.py` checks the format. It cannot check the meaning, so check these yourself. The examples are mistakes made in this repo.
+
+1. **State only what an agent can't guess**: a choice between valid options, or something agents know but skip. Leave out "URLs are nouns"; keep "`422` for a broken domain rule".
+1. **Say when it applies.** Start with "When X, use Y" or "With a Spring Boot backend:". "Rules are complex and contested: DDD" reads as a fact, not a condition.
+1. **Name the exact thing**: the tool, file, number or status code. "CPD fails on duplicated code" became "CPD fails at 100 duplicated tokens".
+1. **Use "must" or "never" for a rule and "prefer" for a default.** Put an exception in the same bullet: "every step has a compensating action, except one that cannot be undone".
+1. **Leave no hidden judgement.** "POSTs that must not repeat take a key" makes the agent decide which. "Every POST takes a key, unless a repeat is harmless" sets the default.
+1. **Check it against the other files.** One file asked for `403` where another asked for `404`. Two rules that can't both be followed are worse than one missing.
+1. **Reread it after trimming.** Cutting "in the service worker" from "never cache authenticated API responses" also banned offline data.
+1. **Try it on a scenario.** If two agents could give different answers, reword it.
 
 ## Tasks
 
