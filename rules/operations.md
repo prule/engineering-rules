@@ -6,7 +6,7 @@
 - `ERROR` only for what a person must act on, `WARN` for a degraded but working state, `INFO` for business events, `DEBUG` off in production.
 - Pass the trace ID (W3C `traceparent`) through every inbound and outbound call.
 - Every outbound call has a connect and a read timeout. Never rely on a library's default.
-- Retry only idempotent operations, with exponential backoff, jitter and at most 3 attempts.
+- Retry only idempotent operations, with exponential backoff, jitter and at most 3 attempts per call. Outbox delivery and saga compensation instead retry until they succeed, with capped backoff and an `ERROR` log after 10 failures.
 - A call to a system you don't control goes through a circuit breaker with a defined fallback.
 
 ## Operations: JVM

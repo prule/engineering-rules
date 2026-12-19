@@ -29,10 +29,10 @@ Load these with `security.md`, `operations.md`, `testing.md`, `docs.md`, `stack.
 
 - A language with no stack file: pick its standard tool per role and record the choices in an ADR.
 - **build**: one pinned build tool with a lockfile or version catalog; `./run <task>` calls its task.
-- **format**: one pinned formatter per language. CI fails on unformatted code.
-- **markdown**: one pinned formatter for `*.md` files. CI fails on unformatted Markdown.
+- **format**: one pinned formatter per language.
+- **markdown**: one pinned formatter for `*.md`. CI fails on unformatted code or Markdown.
 - **lint**: a linter with correctness rules only, each an error or off. Never silence a finding without a reason on the same line.
-- **null-safety**: nulls are checked at compile time, not found at run time.
+- **null-safety**: nulls are checked at compile time.
 - **coverage**: tests write a machine-readable coverage report, named in `sonar-project.properties`.
 
 ## Writing code
@@ -40,10 +40,10 @@ Load these with `security.md`, `operations.md`, `testing.md`, `docs.md`, `stack.
 - Prefer the simplest thing that solves the stated problem: a function over a class, the standard library over a dependency. No abstraction without a second real caller, except a subsystem (`subsystems.md`).
 - Business rules live in the domain, which imports no framework, ORM, HTTP or SDK type. Handlers only parse, delegate and render.
 - Pass dependencies in through the constructor; wire them in one place at the edge. Never field injection, a global or singleton, or a class constructing its own dependencies. Tests inject doubles the same way, never by patching. Pass the clock, randomness and IDs in; never call them inside domain logic.
-- Validate input at the boundary and turn it into a type that proves it (`Email`, not `String`). Wrap primitives that carry meaning. A value object validates in its constructor; validation annotations stay on DTOs, never on domain types. Use enums or sealed types, not magic strings.
+- Validate input at the boundary and turn it into a type that proves it (`Email`, not `String`). A value object validates in its constructor; validation annotations stay on DTOs, never on domain types. Use enums or sealed types, not magic strings.
 - Expected failures are named domain errors in the signature or a sealed result, not `null` or a generic exception. A programmer error (a broken invariant) crashes; assert invariants where they are established. Never swallow an error: no empty `catch`, and never a default value or empty result in place of a failure. Error messages name what failed, the value seen and what was expected.
 - Validate configuration at startup and fail to boot on anything missing.
-- One build artifact runs in every environment. A per-environment config file may tune behaviour such as logging; secrets, endpoints and credentials come only from environment variables. Commit a `.env.example` with placeholders for every variable.
+- One build artifact runs in every environment, except a static frontend, built per environment. A per-environment config file may tune behaviour such as logging; secrets, endpoints and credentials come only from environment variables. Commit a `.env.example` with placeholders for every variable.
 - Data is immutable by default: a value object never changes after construction, and a function never mutates its arguments.
 - Optimise only against a number: state the metric, its current value and the target, profile, then re-measure. Revert a change with no meaningful gain; report both numbers. Add a cache only against such a number, and measure its hit rate.
 - Comment only why, never what. Delete commented-out code. A `TODO` cites an issue.
@@ -52,14 +52,14 @@ Load these with `security.md`, `operations.md`, `testing.md`, `docs.md`, `stack.
 
 - Timestamps are UTC, sent as ISO-8601 with an offset (`2026-06-27T17:33:34Z`). Only the presentation layer converts them, to the user's zone, never the server's.
 - A date with no time is a date type, never a midnight timestamp. A future appointment stores its IANA zone (`Europe/London`) with the instant.
-- Money is an integer in minor units (`1050` for 10.50) or a decimal type, never a binary float, and always carries its currency. Round once, at presentation.
-- With more than one language, user-facing strings live in a message file with named placeholders. Never build a sentence from fragments. Layouts allow 30% longer text.
+- Money is an integer in minor units (`1050` for 10.50) or a decimal type, never a binary float, and always carries its currency. Round once, when the amount becomes final (charged, recorded or shown).
+- With more than one language, user-facing strings live in a message file with named placeholders. Never build a sentence from fragments.
 
 ## Patterns: only when the problem has this shape
 
-- Rules are complex and contested: DDD with small aggregates, one per transaction, referenced by ID. Not for CRUD.
-- Real logic and more than one external dependency: ports and adapters, each port named for the domain's need, not the technology. One adapter per external system.
-- A domain model must stay free of persistence: a repository port in domain terms.
-- A state change must reach another system: write it to an outbox in the same transaction; consumers are idempotent. If the other system can reject it, use a saga (`subsystems.md`).
-- You integrate something you do not control: translate at an anti-corruption layer; its types never enter the domain.
-- Reads and writes genuinely diverge: separate commands from queries. Start with the lowest level that works.
+- When business rules are complex and contested, use DDD with small aggregates, one per transaction, referenced by ID. Not for CRUD.
+- When there is real logic and more than one external dependency, use ports and adapters, each port named for the domain's need, not the technology. One adapter per external system.
+- When there is a domain model to persist, use a repository port in domain terms.
+- When a state change must reach another system, write it to an outbox in the same transaction; consumers are idempotent. If the other system can reject it, use a saga (`subsystems.md`).
+- When you integrate something you do not control, translate at an anti-corruption layer; its types never enter the domain.
+- When reads and writes need different models, separate commands from queries.

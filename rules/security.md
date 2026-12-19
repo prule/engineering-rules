@@ -10,7 +10,7 @@
 ## Security: JVM
 
 - Spring Security OAuth2 resource server with JWT. Check all four of signature, issuer, audience and expiry.
-- Every use case has `@PreAuthorize` or an explicit check, and a test proves a caller without the permission gets `403`.
+- Every use case has `@PreAuthorize` or an explicit check, and a test proves a caller without the permission gets `403`, or `404` for a resource they may not see.
 - CORS is an explicit list of origins. Never `*` with credentials.
 - Audit: OWASP `dependencyCheckAnalyze` with `failBuildOnCVSS = 7`.
 
