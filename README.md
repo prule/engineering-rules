@@ -9,6 +9,7 @@ The engineering constitution as short rules files that an agent loads on every t
 | [rules/operations.md](rules/operations.md) | observability and resilience, with a section per stack |
 | [rules/testing.md](rules/testing.md)       | tests, with a section per stack                        |
 | [rules/docs.md](rules/docs.md)             | docs, ADRs and specs                                   |
+| [rules/stack.md](rules/stack.md)           | backend, hosting, repo layout and offline defaults     |
 | [rules/data.md](rules/data.md)             | repos with a database, with a section per stack        |
 | [rules/jvm.md](rules/jvm.md)               | JVM services and REST APIs                             |
 | [rules/web.md](rules/web.md)               | TypeScript and web apps                                |
@@ -30,6 +31,7 @@ git subtree add --prefix docs/rules https://github.com/prule/engineering-rules.g
 @docs/rules/rules/operations.md
 @docs/rules/rules/testing.md
 @docs/rules/rules/docs.md
+@docs/rules/rules/stack.md
 @docs/rules/rules/data.md
 @docs/rules/rules/web.md
 ```

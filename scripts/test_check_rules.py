@@ -112,7 +112,14 @@ def test_cross_cutting_files_need_no_roles_but_a_stack_file_does(
     (tmp_path / "core.md").write_text(
         "## Roles every stack file fills\n\n- **lint**: `x`.\n"
     )
-    cross_cutting = ["security.md", "operations.md", "testing.md", "docs.md", "data.md"]
+    cross_cutting = [
+        "security.md",
+        "operations.md",
+        "testing.md",
+        "docs.md",
+        "data.md",
+        "stack.md",
+    ]
     for name in [*cross_cutting, "web.md"]:
         (tmp_path / name).write_text(GOOD)
     assert main([str(p) for p in sorted(tmp_path.iterdir())]) == 1
