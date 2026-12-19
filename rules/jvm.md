@@ -10,9 +10,7 @@
 ## JVM service
 
 - Kotlin + Spring Boot + jOOQ by default; Java when the project says so.
-- jOOQ classes are generated from the Flyway migrations and never leave the repository adapter. Load a whole aggregate in a fixed number of queries; never query inside a loop (N+1).
-- `@Transactional` at the use-case boundary, never on a repository. One repository per aggregate root, returning domain objects.
-- Configuration via `@ConfigurationProperties`. Flyway migrations are forward-only; never edit an applied one.
+- Configuration via `@ConfigurationProperties`. Data access follows `data.md`.
 
 ## REST API
 

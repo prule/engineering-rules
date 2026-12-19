@@ -112,15 +112,11 @@ def test_cross_cutting_files_need_no_roles_but_a_stack_file_does(
     (tmp_path / "core.md").write_text(
         "## Roles every stack file fills\n\n- **lint**: `x`.\n"
     )
-    (tmp_path / "security.md").write_text(GOOD)
-    (tmp_path / "operations.md").write_text(GOOD)
-    (tmp_path / "testing.md").write_text(GOOD)
-    (tmp_path / "docs.md").write_text(GOOD)
-    (tmp_path / "web.md").write_text(GOOD)
+    cross_cutting = ["security.md", "operations.md", "testing.md", "docs.md", "data.md"]
+    for name in [*cross_cutting, "web.md"]:
+        (tmp_path / name).write_text(GOOD)
     assert main([str(p) for p in sorted(tmp_path.iterdir())]) == 1
     err = capsys.readouterr().err
     assert "web.md: no '- **lint**:'" in err
-    assert "security.md" not in err
-    assert "operations.md" not in err
-    assert "testing.md" not in err
-    assert "docs.md" not in err
+    for name in cross_cutting:
+        assert name not in err
