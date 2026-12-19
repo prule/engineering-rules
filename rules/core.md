@@ -1,6 +1,6 @@
 # Engineering rules
 
-Load these with `security.md`, `operations.md`, `testing.md`, `docs.md`, `stack.md`, `subsystems.md`, `data.md` if the repo has a database, and the stack file for each language the repo uses (`jvm.md`, `web.md`, `python.md`). A project's own docs (PRD, ADRs) win over them; record the deviation in an ADR. "Must" and "never" are rules; "prefer" is a default.
+The table in the `engineering-rules` `README.md` says which files to load together. A stack file wins over this one. A project's own docs (PRD, ADRs) win over them; record the deviation in an ADR. "Must" and "never" are rules; "prefer" is a default.
 
 ## Every change
 
@@ -18,7 +18,7 @@ Load these with `security.md`, `operations.md`, `testing.md`, `docs.md`, `stack.
 
 ## Every repo
 
-- `./run` at the root, Bash with `set -euo pipefail`, shellcheck-clean, with exactly these tasks: `setup` (install pinned tools and dependencies, register hooks; safe to rerun), `dev`, `build`, `test` (format and fix, lint, unit tests), `verify` (check-only lint, build, every test; never rewrites when `CI` is set). A task that cannot apply exits 1 with one line saying why. Keep it thin: each task calls the build tool's own task, as the stack's **build** role says; the commands live in the build tool's config, not in `./run`.
+- `./run` at the root, Bash with `set -euo pipefail`, shellcheck-clean, with at least these tasks: `setup` (install pinned tools and dependencies, register hooks; safe to rerun), `dev`, `build`, `test` (format and fix, lint, unit tests), `verify` (check-only lint, build, every test; never rewrites when `CI` is set). A task that cannot apply exits 1 with one line saying why. Keep it thin: each task calls the build tool's own task, as the stack's **build** role says; the commands live in the build tool's config, not in `./run`.
 - CI and the pre-push hook call `./run verify`, never the tools directly.
 - `.githooks/pre-commit` formats the staged files only and re-stages only those. `./run setup` registers it with `git config core.hooksPath .githooks`. Use another hook only where the stack's **format** role names one.
 - Commit an `.editorconfig`. Every Dockerfile passes `hadolint`.

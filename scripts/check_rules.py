@@ -22,6 +22,8 @@ NO_ROLES = {
     "data.md",
     "stack.md",
     "subsystems.md",
+    "electron.md",
+    "app.md",
 }
 WORD_BUDGET = {CORE: 1200, "jvm.md": 350}
 STACK_WORD_BUDGET = 300

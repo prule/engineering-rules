@@ -2,19 +2,22 @@
 
 The engineering constitution as short rules files that an agent loads on every task. Each rule is specific: where it can, it names a file, a command, a path or a number.
 
-| File                                       | Applies to                                             |
-| ------------------------------------------ | ------------------------------------------------------ |
-| [rules/core.md](rules/core.md)             | every project, with no tool names                      |
-| [rules/security.md](rules/security.md)     | every project, with a section per stack                |
-| [rules/operations.md](rules/operations.md) | observability and resilience, with a section per stack |
-| [rules/testing.md](rules/testing.md)       | tests, with a section per stack                        |
-| [rules/docs.md](rules/docs.md)             | docs, ADRs and specs                                   |
-| [rules/stack.md](rules/stack.md)           | backend, hosting, repo layout and offline defaults     |
-| [rules/subsystems.md](rules/subsystems.md) | shared parts built once, such as idempotency and sagas |
-| [rules/data.md](rules/data.md)             | repos with a database, with a section per stack        |
-| [rules/jvm.md](rules/jvm.md)               | JVM services and REST APIs                             |
-| [rules/web.md](rules/web.md)               | TypeScript and web apps                                |
-| [rules/python.md](rules/python.md)         | Python projects and scripts                            |
+| File                                       | Applies to                                                                    |
+| ------------------------------------------ | ----------------------------------------------------------------------------- |
+| [rules/core.md](rules/core.md)             | every project, with no tool names                                             |
+| [rules/security.md](rules/security.md)     | every project, with a section per stack                                       |
+| [rules/operations.md](rules/operations.md) | services and web apps: observability and resilience                           |
+| [rules/testing.md](rules/testing.md)       | tests, with a section per stack                                               |
+| [rules/docs.md](rules/docs.md)             | docs, ADRs and specs                                                          |
+| [rules/stack.md](rules/stack.md)           | new projects and offline-first web apps: backend, hosting, repo layout        |
+| [rules/subsystems.md](rules/subsystems.md) | services and web apps: shared parts built once, such as idempotency and sagas |
+| [rules/data.md](rules/data.md)             | repos with a database, with a section per stack                               |
+| [rules/jvm.md](rules/jvm.md)               | JVM services and REST APIs                                                    |
+| [rules/web.md](rules/web.md)               | TypeScript and web apps                                                       |
+| [rules/swift.md](rules/swift.md)           | native macOS apps                                                             |
+| [rules/electron.md](rules/electron.md)     | Electron apps, with `web.md`                                                  |
+| [rules/app.md](rules/app.md)               | apps with a user interface: About item and feedback                           |
+| [rules/python.md](rules/python.md)         | Python projects and scripts                                                   |
 
 ## Using it in a project
 
@@ -38,7 +41,7 @@ git subtree add --prefix docs/rules https://github.com/prule/engineering-rules.g
 @docs/rules/rules/web.md
 ```
 
-Pull updates with `git subtree pull` and the same arguments. Never edit the vendored copy; change this repo instead.
+Pull updates with `git subtree pull` and the same arguments. Merge a pull request that adds or pulls the rules with a merge commit: a squash removes the `git-subtree-split` line the next pull needs. Never edit the vendored copy; change this repo instead.
 
 ## Why this shape
 

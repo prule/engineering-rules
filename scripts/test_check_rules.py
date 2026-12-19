@@ -120,6 +120,8 @@ def test_cross_cutting_files_need_no_roles_but_a_stack_file_does(
         "data.md",
         "stack.md",
         "subsystems.md",
+        "electron.md",
+        "app.md",
     ]
     for name in [*cross_cutting, "web.md"]:
         (tmp_path / name).write_text(GOOD)
