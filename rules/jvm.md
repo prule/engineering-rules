@@ -10,7 +10,7 @@
 ## JVM service
 
 - Kotlin + Spring Boot + jOOQ + PostgreSQL by default; Java when the project says so.
-- Packages are `domain`, `application`, `adapters` and `config`.
+- Packages are `domain`, `application`, `adapters`, `config` and `platform`.
 - Configuration via `@ConfigurationProperties`. Data access follows `data.md`.
 
 ## REST API
