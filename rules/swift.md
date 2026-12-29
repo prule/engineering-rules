@@ -13,7 +13,7 @@
 - No third-party dependency unless an ADR makes the case.
 - A committed script assembles the `.app`: `swift build`, copy the binary and `Info.plist` into `Contents/`, then ad-hoc sign it (`codesign --sign -`). Use `swift run` for logic only: notifications, hot keys and the pasteboard need the signed bundle.
 - Decisions live in plain structs and enums; views stay thin. Tests use Swift Testing, a `URLProtocol` stub for HTTP and a temporary directory for files.
-- No check runs on a GitHub macOS runner, because of its cost. The `pre-push` hook runs `./run verify`; CI keeps only what runs on Linux, such as release-please. Verify a Renovate pull request locally before merging it.
+- A public repo's CI runs `./run verify` on a standard macOS runner, which is free, for each pull request. A private repo never uses one: the `pre-push` hook is the check, so verify Renovate pull requests locally before merging.
 - There is no e2e suite. Run the app after a UI or concurrency change: Swift 6 can crash at run time on code that compiled.
 - Use standard controls. Every icon-only control has an `accessibilityLabel`.
 - Before anyone else runs the app, it needs a Developer ID signature and notarisation. Record the gap in `AGENTS.md` until then.
