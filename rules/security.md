@@ -1,6 +1,7 @@
 ## Security: every repo
 
 - GitHub secret scanning with push protection is on.
+- Every `.gitignore` lists `logs/`: session logs there hold prompt text.
 - CI fails on a dependency with a known high or critical vulnerability, using the stack's audit command below.
 - Never build SQL, a shell command or HTML by joining strings. Use bound parameters, an argument list and the framework's escaping.
 - Every request is authenticated unless its endpoint is listed as public. Check authorisation on the server at the use-case boundary, and deny by default. Client-side checks are only for the user interface.
